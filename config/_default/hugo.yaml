@@ -81,7 +81,8 @@ params:
     logo:
       path: images/logo.svg
       dark: images/logo-dark.svg
-      width: 100
+      width: 103
+      height: 24
       link: /
   externalLinkDecoration: true
   footer:
