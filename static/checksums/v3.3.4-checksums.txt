@@ -1,0 +1,39 @@
+## Admin
+registry.gitlab.com/libremfg/frontend/libre-admin-ui:v3.3.4
+sha256:28d4fd7f73431b1436f362cd26bad48d4ebdcd282acf12e4860cf1af7a436b18
+
+## BAAS
+registry.gitlab.com/libremfg/baas:v3.3.4
+sha256:609d5eb4a665b81737ade0b03dc15cbff7af6c599b8bd053ca227c9b84307bbb
+
+## BPMN Engine
+registry.gitlab.com/libremfg/bpmn-engine:v3.3.4
+sha256:e7c5683f108c84097c3bde7d9c1b13f770da0750b1ca2e18499d5aea7cabfc0b
+
+## Libre Core
+registry.gitlab.com/libremfg/libre-core:v3.3.4
+sha256:156502d4e2f73d326040760ee33a119693dc7b2d366fb6a32335973883a6be60
+
+## Libre Agent
+registry.gitlab.com/libremfg/libre-agent:v3.3.4
+sha256:22ff3b6369860cf8f506c4fe4e1f5d9cfc7aa765823deabc3c1bd217b2173410
+
+## Libre Audit
+registry.gitlab.com/libremfg/libre-audit:v3.3.4
+sha256:4c09dcfe1056ad2b921fe1d8a5fbdec4fa39b21544ef26bc7a511d0fc375717d
+
+## Libre Audit Postgres
+registry.gitlab.com/libremfg/libre-audit/postgres:v3.3.4
+sha256:b7f8254ea1bb9c01e6d6c3177c3e1ddae929b1194329d1b70629e3b845297c7b
+
+## Libre Keycloak Theme
+registry.gitlab.com/libremfg/frontend/libre-keycloak-theme:v3.3.4
+sha256:695d31bc537e7c1faed83b2b60f476ff944d4323e43354293e9f6e5d63ed02cb
+
+## Libre Router Init
+registry.gitlab.com/libremfg/libre-router-init:v3.3.4
+sha256:8f373584c4695468d9f94e08c7422e82caa2fe2f2291cb0f6d379b635eb91879
+
+## Libre Schema
+registry.gitlab.com/libremfg/libre-schema:v3.3.4
+sha256:57edc308f26c5269d80bd8cbd75639ddcd84483e9a709e1e07b6144b44e28755
