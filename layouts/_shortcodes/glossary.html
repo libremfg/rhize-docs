@@ -1,5 +1,5 @@
 <dl>
-  {{- range sort .Site.Data.termbase "term" -}}
+  {{- range sort hugo.Data.termbase "term" -}}
   <dt id="{{ .term | anchorize }}">
     {{- .term -}}{{ with .abbr }} ({{- . -}}){{- end -}}
   </dt>

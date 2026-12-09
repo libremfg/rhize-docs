@@ -1,5 +1,5 @@
 {{ $versions := slice }}
-{{ range sort site.Data.versionCompat .version "desc" }}
+{{ range sort hugo.Data.versionCompat .version "desc" }}
     {{ $versions = $versions | append ( printf "%s" .version) }}
 {{ end }}
 
