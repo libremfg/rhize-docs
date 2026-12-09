@@ -12,7 +12,6 @@ Each release of the workflow engine is its own Restate deployment, and a run fin
 After an upgrade, old version pods keep serving its runs.
 Once nothing is pinned to the old version, its pods delete its deployment and exit.
 
-Most upgrades need nothing from an operator.
 Use this guide when:
 
 - The `WorkflowVersionHeldOpen` alert fires, or the [version metrics](#1-find-the-versions-that-are-still-open) show an old version that is still registered long after an upgrade.
@@ -25,8 +24,8 @@ Versions stay open for the following reasons:
 
 - A run is pinned to the version that started it until it finishes.
 - A run that waits on a user task, timer, message or call activity keeps its version registered, and its pods running, for as long as it waits (even days).
+- The old pods wait for at most `shutdown.upgradeDrainTimeout`, which the chart sets just under the pod's `terminationGracePeriodSeconds` (default 24 hours).
 
-The old pods wait for at most `shutdown.upgradeDrainTimeout`, which the chart sets just under the pod's `terminationGracePeriodSeconds` (default 24 hours).
 If the runs are still pinned, the pods exit and leave the deployment registered with no pods behind it.
 When one of those runs wakes, Restate can't reach its version and retries it until it is paused.
 
@@ -176,41 +175,41 @@ curl -X PATCH $ADMIN/invocations/<INVOCATION_ID>/pause
 If nobody pauses them, Restate's default retry policy (70 attempts, backing off to one per minute) pauses them after roughly an hour.
 For each paused run, choose one of the following.
 
-**Kill it.** Kill the run, and its waiting `CreateAndRun` if it has one:
-
-```bash
-curl -X PATCH $ADMIN/invocations/<INVOCATION_ID>/kill
-```
-
-Use `kill`, not `cancel`: cancelling runs the handler, which replays the old journal again.
-
-**Finish it on the old code.** Use this only when the run must complete. It runs a temporary copy of the previous release beside the upgraded one.
-
-1. Run one pod of the previous workflow image with its own Service (for example `workflow-prev`), so Restate can reach it at its own URI.
-1. Register it, and note the deployment ID (`dp_…`) in the response:
+- **Kill it.** Kill the run, and its waiting `CreateAndRun` if it has one:
 
    ```bash
-   curl -X POST $ADMIN/deployments -H 'content-type: application/json' -d '{"uri": "http://workflow-prev:8081"}'
+   curl -X PATCH $ADMIN/invocations/<INVOCATION_ID>/kill
    ```
+   
+   Use `kill`, not `cancel`: cancelling runs the handler, which replays the old journal again.
 
-1. Straight away, make the new release's deployment the latest again, because registering the temporary one made it the target for new invocations. Find the new release's URI in `GET $ADMIN/deployments`, then:
+- **Finish it on the old code.** Use this only when the run must complete. It runs a temporary copy of the previous release beside the upgraded one.
 
-   ```bash
-   curl -X POST $ADMIN/deployments -H 'content-type: application/json' -d '{"uri": "<NEW_RELEASE_URI>", "force": true}'
-   ```
-
-   Check that `deployment_id` in `GET $ADMIN/services/com.rhize.workflow.instance` is the new release's deployment again.
-1. Resume each paused run, and its `CreateAndRun` if any, on the temporary deployment:
-
-   ```bash
-   curl -X PATCH "$ADMIN/invocations/<INVOCATION_ID>/resume?deployment=<TEMPORARY_DEPLOYMENT_ID>"
-   ```
-
-1. When the runs have completed, remove the temporary deployment, pod and Service:
-
-   ```bash
-   curl -X DELETE "$ADMIN/deployments/<TEMPORARY_DEPLOYMENT_ID>?force=true"
-   ```
+   1. Run one pod of the previous workflow image with its own Service (for example `workflow-prev`), so Restate can reach it at its own URI.
+   1. Register it, and note the deployment ID (`dp_…`) in the response:
+   
+      ```bash
+      curl -X POST $ADMIN/deployments -H 'content-type: application/json' -d '{"uri": "http://workflow-prev:8081"}'
+      ```
+   
+   1. Straight away, make the new release's deployment the latest again, because registering the temporary one made it the target for new invocations. Find the new release's URI in `GET $ADMIN/deployments`, then:
+   
+      ```bash
+      curl -X POST $ADMIN/deployments -H 'content-type: application/json' -d '{"uri": "<NEW_RELEASE_URI>", "force": true}'
+      ```
+   
+      Check that `deployment_id` in `GET $ADMIN/services/com.rhize.workflow.instance` is the new release's deployment again.
+   1. Resume each paused run, and its `CreateAndRun` if any, on the temporary deployment:
+   
+      ```bash
+      curl -X PATCH "$ADMIN/invocations/<INVOCATION_ID>/resume?deployment=<TEMPORARY_DEPLOYMENT_ID>"
+      ```
+   
+   1. When the runs have completed, remove the temporary deployment, pod and Service:
+   
+      ```bash
+      curl -X DELETE "$ADMIN/deployments/<TEMPORARY_DEPLOYMENT_ID>?force=true"
+      ```
 
 ### 4. Retire the shared deployment
 
