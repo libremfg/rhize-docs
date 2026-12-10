@@ -1,0 +1,31 @@
+## BaaS
+registry.gitlab.com/libremfg/baas:v4.6.1
+sha256:7a8380ffdb0bf86dc1948dff209c48a652d2e94f9805245eb54ff0bf54a301a8
+
+## Admin UI
+registry.gitlab.com/libremfg/frontend/libre-admin-ui:v4.6.1
+sha256:45a93c2de50087fd6d138f62165d2e8be3076b6fe6f7df30d0f6e19f7b451cc5
+
+## Agent
+registry.gitlab.com/libremfg/libre-agent:v4.6.1
+sha256:a2fd9a2799e4770ad2ecbf023ceb0da61feabf05e94ad7ffaccce0c9aa0d6c00
+
+## ISA-95
+registry.gitlab.com/libremfg/isa95:v4.6.1
+sha256:4464a12d3079f8b2e55f2f6e583d13886d80e129685d7c2270681c6eee5b30dd
+
+## Keycloak Theme
+registry.gitlab.com/libremfg/frontend/libre-keycloak-theme:v4.6.1
+sha256:9d2052190e3195d09155fd00046c0774fa608003a843fdd70f4b345bc615e256
+
+## TypeScript Host Service
+registry.gitlab.com/libremfg/typescript-host-service:v4.6.1
+sha256:86a560668089dcfd4bf7c0ce89f7a4ffaeb43f8f643bf7854a15817dacd55a0a
+
+## Workflow
+registry.gitlab.com/libremfg/workflow:v4.6.1
+sha256:7b18d9d8e3ac8e91f1f1edf63cad2cd2c3cc9ffa965315de3ca1e583b44d8b14
+
+## Rhize Portal
+registry.gitlab.com/libremfg/rhize-portal:v4.6.1
+sha256:3feb5fc3aba0f1a9218fcd3adc7c8429bfcc7031b0ab122da9dee2414bdb1ac6
