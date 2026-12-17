@@ -11,6 +11,10 @@ aliases:
 
 This guide shows you how to upgrade Rhize.
 
+{{< callout type="info" >}}
+To handle issues with workflow versioning, refer to [Manage old workflow versions]({{< relref "maintain/manage-workflow-versions" >}}).
+{{< /callout >}}
+
 {{< reusable/backup >}}
 
 ## Prerequisites

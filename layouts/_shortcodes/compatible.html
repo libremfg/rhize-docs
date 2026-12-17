@@ -2,7 +2,7 @@
 {{ $arg := (.Get 0) }}
 
 <!-- range over data file -->
-{{ range $.Site.Data.versionCompat }}
+{{ range hugo.Data.versionCompat }}
 
 <!-- Find matches -->
 {{ if eq ( .version | lower) ( $arg | lower ) }}
