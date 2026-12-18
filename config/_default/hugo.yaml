@@ -29,7 +29,7 @@ menu:
         type: search
     - name: Youtube
       weight: 25
-      url: "https://www.youtube.com/@rhizemanufacturingdatahub"
+      url: "https://www.youtube.com/@rhizeplatform"
       params:
         icon: youtube
     - name: Discord
@@ -39,7 +39,7 @@ menu:
         icon: discord
     - name: LinkedIn
       weight: 40
-      url: "https://www.linkedin.com/company/rhizemdh/"
+      url: "https://www.linkedin.com/company/rhizeplatform"
       params:
         icon: linkedin
     - name: Talk to us
